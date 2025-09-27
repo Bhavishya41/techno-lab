@@ -1,0 +1,44 @@
+Models:-
+Users: {_id,name,email,passwordHash,role: "admin",createdAt}
+Events: {_id,title,description,date,time,location,bannerUrl,lumaUrl,createdAt}
+Memories: {_id,title,description,images: [String],eventId: ObjectId,uploadedAt}
+
+API Routes:-
+|
+|----> authRoutes
+|     |----> POST   /auth/login            // login with JWT
+|
+|----> eventRoutes
+|     |----> GET    /events                // public
+|     |----> POST   /events                // admin only
+|     |----> PUT    /events/:id            // admin only
+|     |----> DELETE /events/:id            // admin only
+|
+|----> memoryRoutes
+|     |----> GET    /memories              // public
+|     |----> POST   /memories              // admin only
+|     |----> DELETE /memories/:id          // admin only
+
+Backend Files Structure:-
+
+backend/
+├── models/
+│   ├── User.js
+│   ├── Event.js
+│   └── Memory.js
+├── routes/
+│   ├── authRoutes.js
+│   ├── eventRoutes.js
+│   └── memoryRoutes.js
+├── controllers/
+│   ├── authController.js
+│   ├── eventController.js
+│   └── memoryController.js
+├── middlewares/
+│   ├── isAuth.js
+│   └── isAdmin.js
+├── utils/
+│   └── jwt.js
+├── config/
+│   └── db.js
+├── server.js
